@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: ecom.gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: order-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - StripPrefix=1
+            - UserContext
+
+        - id: user-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=1
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: my-super-secret-key-for-poc-only
+
+server:
+  port: 8081

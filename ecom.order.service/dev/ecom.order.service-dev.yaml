@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: ecom.order.service
+
+server:
+  port: 8082
+
+app:
+  url: 1
